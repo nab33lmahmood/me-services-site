@@ -5263,3 +5263,51 @@ img.principal-tier-card__avatar {
   max-width: 100%;
   height: auto;
 }
+
+.product-gallery__arrow,
+.product-gallery-lightbox__close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.product-gallery__dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  background-color: transparent;
+  transform: none;
+}
+
+.product-gallery__dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: var(--me-radius-full);
+  background-color: var(--me-white-50);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.product-gallery__dot:hover {
+  background-color: transparent;
+}
+
+.product-gallery__dot:hover::before {
+  background-color: var(--me-white-70);
+}
+
+.product-gallery__dot--active {
+  background-color: transparent;
+  transform: none;
+}
+
+.product-gallery__dot--active::before {
+  background-color: var(--me-brand-gold);
+  transform: scale(1.15);
+}

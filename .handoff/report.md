@@ -1,62 +1,47 @@
-# /nabeel handoff
+# ME Kind Cloud live refresh
 
-## Files created
-- `app/nabeel/page.tsx`
-- `content/founder.ts`
-- `.handoff/report.md`
+## Files changed
+- `app/globals.css` only. Home, products, and the Kind Cloud page already matched the approved copy, screenshots, founding partner section, metadata, and `kindnest` gallery variant. Old `.png` screenshots were left in place.
 
-## Files modified
-- `app/about/page.tsx`
-- `app/globals.css`
-- `next.config.ts`
+## CSS
+New classes under `/* Kind Cloud live refresh */`:
+- `kc-eyebrow-row`
+- `kc-more`, `kc-more__grid`, `kc-more__card`
+- `kc-founding`, `kc-founding__grid`, `kc-founding__card`
+- `product-gallery__org-tag--kindnest`
 
-## Components reused
-- `Nav`, `Footer`, `ContentWrapper`
-- Hero section (`.hero`, `.hero__heading`, `.hero__subheading`, `.hero__buttons`)
-- Buttons (`.btn--gold-cta`, `.btn--ghost`)
-- About story body (`.section-body`) and philosophy card (`.philosophy-card`)
-- Stat tiles (`.services-grid`, `.services-card`)
-- Focus cards (`.pillars__grid`, `.service-card`), each linking to `/services`
-- About call to action (`.about-cta`)
-- Contact link style (`.contact-info-card__link`)
+Existing classes extended in that block:
+- `products-flagship__live-badge` green dot via `::before` (the badge was already green, so no extra colour modifier)
+- `.btn` minimum height 44px
+- screenshot images `width: 100%`, `max-width: 100%`, `height: auto`
+- carousel arrows, dots, and lightbox close: 44px hit area
 
-No new React component. New CSS is limited to the hero role line, hero portrait, creed and book tagline in Arial, and the LinkedIn icon size. Existing stat number classes use DM Serif Display, which this page may use only on the hero heading.
+`npm run check:globals-css`: opening 874, closing 874, difference 0.
 
-## Founder statement
-The two Our story paragraphs and the creed live in `content/founder.ts`. `/about` and `/nabeel` both import them. The text is not copied into the page files. The three ME principles are in the same module and are imported by both pages.
+## What was missing and fixed
+Carousel arrows were 44px on desktop and 36px below 768px. Dots were 10px. The lightbox close control was already 44px.
 
-## Redirect config
-Added to `redirects()` in `next.config.ts`. `permanent: true` is a 308. No other host is matched.
+Arrows now stay 44px at every width, including inside the lightbox. Each dot is a 44px hit target with the same 10px marker. The close control stays 44px.
 
-```ts
-{
-  source: '/:path*',
-  has: [{ type: 'host', value: 'mahmoods.com.au' }],
-  destination: 'https://www.mindful-engagement.com/nabeel',
-  permanent: true,
-},
-{
-  source: '/:path*',
-  has: [{ type: 'host', value: 'www.mahmoods.com.au' }],
-  destination: 'https://www.mindful-engagement.com/nabeel',
-  permanent: true,
-},
-```
+Checked in the browser: Next advances the slide, the enlarged view opens on the same screenshot, and close dismisses it. The founding partner button lands on `#founding-partners`. The contact form subject for that link is `ME Kind Cloud founding partner`.
 
-## Sitemap
-The repo does not generate a sitemap, so `/nabeel` was not added to one.
+## Step 5 search
+Searched `app`, `components`, and `content` for "pilot", "Pilot", "going live", and "Going live".
 
-## Navigation
-`/nabeel` is not in the main nav or footer. `/about` links to it with "More about Nabeel" in the founder story.
+No remaining hits.
 
-## Build and lint
-- `npx next build`: pass. `/nabeel` prerendered.
-- `npm run lint`: fail. `next lint` has no ESLint config and stopped on the interactive setup prompt. No ESLint config was added.
+## Step 6 checks
+Measured in the browser at 375, 768, 1440, and 1920.
 
-## Layout check
-- 375px: hero, stat tiles, and focus cards are one column. No horizontal scroll.
-- 768px: stats are three columns, focus cards are two columns, hero stacks. No horizontal scroll.
-- 1280px: hero is two columns, stats are three columns, focus cards are two columns. No horizontal scroll.
+| Page | Horizontal scroll | Screenshot ratio | Buttons |
+| --- | --- | --- | --- |
+| `/` | none at all four widths | `kc-home.jpg` ratio held (delta about 0.001) | `.btn` links at least 53px |
+| `/products` | none at all four widths | `kc-dashboard.jpg` ratio held | `.btn` links at least 53px |
+| `/products/kind-cloud` | none at all four widths | all six screenshots and the hero image held ratio | `.btn` links, arrows, dots, and lightbox close at least 44px |
 
-## Missing
-- `PERSONAL_LINKEDIN_URL` in `content/founder.ts` is an empty string, with `// TODO: Nabeel to supply`. The LinkedIn icon is not rendered. JSON-LD `sameAs` includes `https://mahmoods.com.au` only.
+Founding partner columns: 1 column at 375 and 768, 2 columns at 1440 and 1920. The two-column layout starts at 1024px.
+
+## Build
+`npx next build` passed. Next.js 14.2.35 compiled, generated 15 static pages, and listed `/`, `/products`, and `/products/kind-cloud` as static routes.
+
+Lint was not run as a separate command. No e2e.
