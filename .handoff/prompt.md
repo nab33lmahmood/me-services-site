@@ -1,67 +1,86 @@
-# ME Services: /nabeel v2 redesign (editorial, signature page)
+# ME Services site: ME Kind Cloud live and founding partners (marketing refresh)
 
 ## Decision
-- v1 reads as a template: the /about page restacked, equal-weight boxed sections, empty cards, a small boxed photo and a flat book block. v2 makes /nabeel a distinctive editorial page with rhythm, scale and one signature element.
-- Keep: route, metadata, JSON-LD, redirect config, content/founder.ts as the single source of copy, /about link. Do not touch /about or next.config.ts.
-- Brand rules stand: ME Brand System v1.1 tokens, Arial 400 and 700 only, DM Serif Display on the hero name only, no em dashes, Australian English.
-- No new dependencies. Motion is CSS plus one small client component using IntersectionObserver.
-- No invented claims: no testimonials, client logos, case studies or dates.
+- ME Kind Cloud is live in production (since November 2026). Remove every "pilot" and "Going live November 2026" reference across the site.
+- Position the product as live, with founding partner places open, and show more capability with new screenshots.
+- Approved design: Claude canvas "ME Kind Cloud product page redesign". Copy below is final. Australian English. No em dashes anywhere.
+- Six new screenshots are already in public/screenshots/kind-cloud/: kc-dashboard.jpg, kc-home.jpg, kc-donors.jpg, kc-regular-giving.jpg, kc-events.jpg, kc-insights.jpg. They will be replaced later at higher resolution under the same filenames, so reference them by these exact names. Do not delete the old .png files.
+- Reuse existing classes and tokens (products-flagship, kind-cloud-feature, group-card, closing-cta, status-pill, btn variants). New CSS only where no class fits, in app/globals.css under a "/* Kind Cloud live refresh */" comment, brand tokens only.
 
 ## Steps
-1. Scope new styles to the page: create `app/nabeel/nabeel.module.css` (or a `.nabeel-*` block in globals.css if the repo does not use CSS modules). Do not change shared classes used by other pages.
-2. Add to `content/founder.ts` (keep existing exports):
-   - `FOUNDER_SECTORS = ['Government', 'Healthcare', 'Insurance', 'Retail']`
-   - `FOUNDER_STANDARDS` (array of strings) with a `// DRAFT: Nabeel to confirm` comment:
-     1. Strategy and delivery are led by the same senior people.
-     2. Every engagement is measured by outcomes, not activity.
-     3. Standards are visible and checked every week.
-     4. The board hears the truth early.
-     5. Teams stay small and senior.
-   - `FOUNDER_FOCUS` (array of { title, line }): read /services and take a one-line descriptor for each of Fractional CTO and technology leadership, Digital transformation, Program and portfolio delivery, Building from scratch. If /services has no matching line, use an empty string and render the title only. Report which lines were sourced.
-3. Rebuild `app/nabeel/page.tsx` as these sections, alternating backgrounds for rhythm:
-   1. HERO (min-height 88vh, hero gradient):
-      - Two columns at 1024px and up. Left: gold kicker in caps with letter-spacing, "Founder and Managing Director, Mindful Engagement". Name in DM Serif Display at clamp(3.5rem, 8vw, 7rem), tight line-height. Below it the creed "Know what is healthy. Fix what is not." in Arial 700 at clamp(1.25rem, 2vw, 1.75rem), white. Then the twenty-years line in white at 80% opacity. Buttons unchanged.
-      - Right: portrait full column height, flush to the right edge and bottom of the hero, object-fit cover, no rounded box, no border. A 4px gold vertical rule on its left edge. Soft navy gradient overlay at the bottom 20% so it sinks into the section.
-      - Mobile: portrait first, 60vh, then text.
-      - Small "Scroll" cue at the bottom centre: a 1px gold line that animates down. Hidden under prefers-reduced-motion.
-   2. MANIFESTO (Off White, generous padding, 160px top and bottom on desktop):
-      - The quote alone, centred, max-width 20ch per line block, Arial 700 at clamp(2rem, 4.5vw, 3.75rem), Ink Navy. A large gold opening quote mark above it (Arial 700, 6rem, gold). Nothing else in the section.
-   3. STORY (White):
-      - Grid 5/7 at 1024px and up. Left column sticky (top 120px): "20" in Arial 700 gold at clamp(6rem, 14vw, 11rem) with "years leading technology" beneath in small caps. Right column: the two story paragraphs at 1.25rem, line-height 1.7, max-width 60ch.
-   4. TRACK RECORD (Ink Navy band, full bleed):
-      - Remove the boxed tiles. Three columns separated by 1px gold rules at 30% opacity. Each: number in Arial 700 gold at clamp(3rem, 6vw, 5rem), label in white at 80% opacity.
-      - Numbers count up once when scrolled into view (client component `CountUp`, about 1.2s ease-out, keeps prefixes and suffixes such as "$", "M+", "+"). Under prefers-reduced-motion render the final value with no animation.
-   5. SECTORS (Off White):
-      - Small gold kicker "Where I have led". The four sectors from FOUNDER_SECTORS as large words in one row (Arial 700, clamp(1.75rem, 4vw, 3rem), Ink Navy) separated by gold dots. They wrap naturally on mobile. No links.
-   6. SIGNATURE: WHAT MUST ALWAYS BE TRUE (White):
-      - Kicker "How I work". Heading "What must always be true".
-      - A Pulse-style standards board: one card (white, 1px #D0D0D0 border, 12px radius, subtle shadow), max-width 880px. Each FOUNDER_STANDARDS item is a row: 12px status dot in Status Green #1A7F4B, the standard in Arial 700 at 1.125rem, and a right-aligned muted label "Checked weekly". Rows separated by 1px rules.
-      - Rows fade up in sequence (80ms stagger) on first view. Reduced motion: no animation.
-      - Line under the card: "This is the practice behind PULSE." linking to the book section anchor #book.
-   7. FOCUS AREAS (Off White):
-      - Replace the empty cards with a numbered list. Each row: "01" to "04" in gold Arial 700, title in Arial 700 at clamp(1.5rem, 3vw, 2.25rem), the line beneath when present, and a right arrow on the far right. The whole row links to /services. Hover: the gold rule under the row extends from 0 to full width and the arrow moves 6px right. Visible focus state matches hover.
-   8. BOOK (id="book", hero gradient):
-      - Two columns. Left: a CSS-only book cover, aspect ratio 2:3, width about 260px, Ink Navy with a 1px inset gold frame, "PULSE" in Arial 700 gold, letter-spaced, "What Must Always Be True" beneath in white, "Nabeel Mahmood" at the foot in small caps. Rotate -4deg with a deep shadow. Straighten on hover. Reduced motion: no rotation change.
-      - Right: gold kicker "The book", heading "PULSE: What Must Always Be True" in white, the positioning line, the creed in gold, then "Coming soon" as a small gold-outline pill. No purchase link.
-   9. CTA AND CONTACT (Brand Gold band, full bleed):
-      - Heading "Ready to work together?" in Ink Navy Arial 700 at clamp(2rem, 4vw, 3rem). Primary button in Ink Navy with white text: Book a conversation (/contact). Beneath it the email link and the LinkedIn icon (hidden while the constant is empty) in Ink Navy.
-      - Remove the separate Contact section from v1.
-4. Motion component: `components/Reveal.tsx` (client) wrapping sections for a 16px fade-up on first view with IntersectionObserver, threshold 0.15, once only. With prefers-reduced-motion or no IntersectionObserver, content renders visible. The server-rendered HTML must be readable with JavaScript disabled: start hidden only after hydration, by adding a class on mount.
-5. Contrast: confirm every text and background pair meets WCAG AA (gold text on navy, navy on gold, muted labels). Darken a muted label within brand tokens if it fails, and report it.
-6. Responsive check at 375px, 768px, 1024px and 1440px. No horizontal scroll. Hero name never wraps mid-word.
+1. app/page.tsx (home)
+   - ME Products card body: "Operations software for charities and welfare organisations. ME Kind Cloud is live, with founding partner places open. ME Pulse in development."
+   - Its pill text: "Live" (keep status-pill--green).
+   - Featured product section:
+     - Eyebrow row: "Featured product" plus a small green "Live" pill beside it.
+     - Body: "Donors, pledges, regular giving, events and AI-assisted reporting in one platform, in every currency your chapters work in."
+     - Highlight: "Live since November 2026 with a UK-headquartered welfare charity running chapters on three continents. Founding partner places now open."
+     - Remove the separate founding partner paragraph (the highlight now covers it).
+     - Buttons: primary gold "Become a founding partner" to /contact?subject=ME+Kind+Cloud+founding+partner; secondary "See what it does" to /products/kind-cloud.
+     - Image: /screenshots/kind-cloud/kc-home.jpg, alt "ME Kind Cloud home workspace showing campaigns, supporters and giving, and insights".
+
+2. app/products/page.tsx
+   - Badge "In pilot" becomes "Live in production", styled green (Green #1A7F4B text on a light green background, small dot before the text). Add a modifier class if products-flagship__live-badge is not already green.
+   - Value line: "Every donor, every chapter, every currency. One calm workspace."
+   - Benefits list (replace all four):
+     - "Donors, pledges, regular giving, events and phone donations in one platform"
+     - "Multi-currency chapters across countries, no fake conversions"
+     - "Automatic receipts, finance coding and Xero export your finance team will trust"
+     - "AI-assisted reporting that turns data into board-ready insight"
+   - Add one proof line under the list, using the existing highlight style if one exists: "Live since November 2026 with a UK-headquartered welfare charity running chapters on three continents."
+   - Chips: "Live in production", "Trustees always free", "No per-donor fees", "Multi-currency", "AI reporting".
+   - Buttons: primary gold "Become a founding partner" to /contact?subject=ME+Kind+Cloud+founding+partner; secondary "See what it does" to /products/kind-cloud. Remove the external link to the app.
+   - Screenshot: /screenshots/kind-cloud/kc-dashboard.jpg, alt "ME Kind Cloud dashboard showing raised totals by currency, regular giving, chapter totals and items needing attention".
+
+3. app/products/kind-cloud/page.tsx
+   - Hero eyebrow row: "ME Kind Cloud" plus the green "Live in production" badge from step 2.
+   - Hero heading: "Every donor, every chapter, every currency. One calm workspace."
+   - Hero subheading: "ME Kind Cloud runs fundraising, donors, pledges, regular giving, events and reporting for multi-chapter charities. Now live with a UK-headquartered welfare charity running chapters on three continents."
+   - Hero buttons: primary gold "Become a founding partner" to #founding-partners; keep the "See it in action" scroll link.
+   - Hero browser frame image: kc-dashboard.jpg with the alt from step 2.
+   - valueItems: replace the Speed item with { label: 'Status', title: 'Live in production' }. Keep the others.
+   - features: replace with these four (keep alternating accents):
+     - Donors / "Know every supporter, across every chapter" / "Full giving history, segments for new, active, lapsed and top donors, and duplicate review before records multiply. Chapter teams see their own supporters. Head office sees everyone."
+     - Regular giving and pledges / "Committed income you can see and collect" / "Monthly gifts by card or direct debit, failed payments flagged the day they fail, and pledges with instalments, reminders and an owner for every follow-up."
+     - Appeals and events / "From gala dinner to giving day, in one view" / "Run appeals and causes, sell tickets, take pledges on the night and see what every event raised, in its own currency, the moment it closes."
+     - Reporting and AI / "Board-ready in minutes, not a weekend" / "Donation and pledge reports, a monthly MI pack and an AI Impact Report written from your own data, ready for trustees to read."
+   - Add a four-card row directly after the features section (white cards, navy top rule, reuse group-card if it fits):
+     - "Contact Centre built in" / "Take phone donations, dial supporters and log every call, on your own phone numbers."
+     - "Finance that reconciles" / "Finance coding on every gift, payout reconciliation and a Xero export your finance team will trust."
+     - "Receipts that send themselves" / "Fast entry for desk and phone gifts, with automatic receipts and an undo window for mistakes."
+     - "Your data, always" / "Each charity owns its data and can export it in full at any time. Role-based access for every chapter."
+   - Gallery subtitle: "Real screens from the live platform, shown with demo data."
+   - galleryItems: replace with these six, all org 'KindNest Foundation'. Add a 'kindnest' orgVariant in ProductGalleryCarousel.tsx styled like the existing variants (navy chip, gold text).
+     - kc-dashboard.jpg, featured true / "One view across every chapter and currency" / "Totals stay in the currency they were given in, with regular giving, chapter progress and what needs attention on one screen."
+     - kc-home.jpg / "Every module, one calm workspace" / "Campaigns, supporters and giving, and insights, each one click from home."
+     - kc-donors.jpg / "Every supporter, every chapter" / "Segments, giving totals and last gift at a glance, with duplicate review built in."
+     - kc-regular-giving.jpg / "Regular giving you can count on" / "Monthly gifts by appeal, with failed payments flagged so nothing quietly lapses."
+     - kc-events.jpg / "Events with the money attached" / "Tickets sold and funds raised for every event, in its own currency."
+     - kc-insights.jpg, featured true / "Board-ready reports in minutes" / "AI Impact Report, Campaign Intelligence and a Coordinator Brief, generated from live data."
+   - Replace the "Built alongside ... Going live November 2026." card with a founding partner section, id="founding-partners", Gold Wash background (#FBF5E6), two columns on desktop, stacked on mobile:
+     - Left: eyebrow "Founding partners"; heading "A small number of places, for charities that want to shape what comes next."; body "Founding partners join on terms agreed in writing with each charity, and work directly with the team building the platform."; buttons primary navy "Book a discovery call" to /contact?subject=ME+Kind+Cloud+founding+partner, secondary "Book a walkthrough" to /contact?subject=ME+Kind+Cloud+walkthrough.
+     - Right: white card, label "What founding partners get", five rows with a green check icon (reuse the BenefitCheck svg pattern from products/page.tsx):
+       "A direct say in the roadmap, with your workflows built in, not bolted on"
+       "Founding terms held for the length of your agreement"
+       "Hands-on migration of your existing donor and giving data"
+       "Parallel run and go-live support, then a named contact"
+       "Full data ownership and export at any time"
+   - Closing CTA: heading "Ready to see it with your own data?"; body "Book a walkthrough and we will show you ME Kind Cloud set up the way your charity runs."; button "Book a walkthrough" to /contact?subject=ME+Kind+Cloud+walkthrough.
+   - Update the page metadata description if present to: "ME Kind Cloud is live: donor, pledge, regular giving, events and reporting software for multi-chapter charities. Founding partner places open."
+
+4. Search the whole repo (app, components, content) for "pilot", "Pilot", "Going live" and "going live". Report every remaining hit. Change only Kind Cloud references.
+
+5. Check /, /products and /products/kind-cloud at 375, 768, 1440 and 1920: no horizontal scroll, screenshots keep aspect ratio (width 100%, height auto), founding partner columns stack under 1024px, all buttons at least 44px tall.
 
 ## Tests
 - npx next build must pass.
-- Skip lint (no ESLint config in this repo).
-- No e2e tests.
+- Skip lint. No e2e.
 
 ## Report
 Write .handoff/report.md with:
-- Files created and modified.
-- Sections built, and any deviation from this spec with the reason.
-- FOCUS descriptor lines sourced from /services, or marked empty.
-- Contrast results, including any adjustments.
+- Files changed and any CSS classes added.
+- Result of the step 4 search (should be zero Kind Cloud pilot references).
+- Confirmation of the step 5 checks.
 - Build result.
-- Screenshots are not required.
 
 Do not print .env contents. Do not run any git commands.

@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 }
 
 const kindCloudBenefits = [
-  'Donors, appeals, events, pledges, and phone donations in one platform',
+  'Donors, pledges, regular giving, events and phone donations in one platform',
   'Multi-currency chapters across countries, no fake conversions',
+  'Automatic receipts, finance coding and Xero export your finance team will trust',
   'AI-assisted reporting that turns data into board-ready insight',
-  'Built for how charities actually operate, not a generic CRM',
 ]
 
 const proofChips = [
-  'In pilot today',
+  'Live in production',
   'Trustees always free',
   'No per-donor fees',
   'Multi-currency',
@@ -62,12 +62,13 @@ export default function ProductsPage() {
             <div>
               <div className="products-flagship__eyebrow-row">
                 <p className="eyebrow eyebrow--gold">Charity operations</p>
-                <span className="products-flagship__live-badge">In pilot</span>
+                <span className="products-flagship__live-badge">
+                  Live in production
+                </span>
               </div>
               <h2 className="products-flagship__heading">ME Kind Cloud</h2>
               <p className="products-flagship__value">
-                Everything a multi-chapter charity needs to run fundraising,
-                donors, and reporting. In one place.
+                Every donor, every chapter, every currency. One calm workspace.
               </p>
               <ul className="products-flagship__benefits">
                 {kindCloudBenefits.map((benefit) => (
@@ -77,6 +78,10 @@ export default function ProductsPage() {
                   </li>
                 ))}
               </ul>
+              <p className="kind-cloud-feature__highlight">
+                Live since November 2026 with a UK-headquartered welfare charity
+                running chapters on three continents.
+              </p>
               <div className="products-flagship__chips">
                 {proofChips.map((chip) => (
                   <span key={chip} className="products-proof-chip">
@@ -85,24 +90,22 @@ export default function ProductsPage() {
                 ))}
               </div>
               <div className="products-flagship__buttons">
-                <a
-                  href="https://kindcloud.mindful-engagement.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contact?subject=ME+Kind+Cloud+founding+partner"
                   className="btn btn--gold-cta"
                 >
-                  See it in action
-                </a>
-                <Link href="/contact" className="btn btn--secondary">
-                  Book a walkthrough
+                  Become a founding partner
+                </Link>
+                <Link href="/products/kind-cloud" className="btn btn--secondary">
+                  See what it does
                 </Link>
               </div>
             </div>
 
             <div>
               <img
-                src="/screenshots/kind-cloud/dashboard-multicurrency.png"
-                alt="ME Kind Cloud dashboard showing multi-currency chapter totals"
+                src="/screenshots/kind-cloud/kc-dashboard.jpg"
+                alt="ME Kind Cloud dashboard showing raised totals by currency, regular giving, chapter totals and items needing attention"
                 className="products-flagship__screenshot"
               />
             </div>

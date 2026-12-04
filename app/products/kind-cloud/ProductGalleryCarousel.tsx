@@ -6,7 +6,7 @@ export type GalleryItem = {
   filename: string
   featured: boolean
   org: string
-  orgVariant: 'kindwell' | 'sabeel'
+  orgVariant: 'kindwell' | 'sabeel' | 'kindnest'
   headline: string
   caption: string
 }

@@ -5141,3 +5141,125 @@ img.principal-tier-card__avatar {
     transition: none;
   }
 }
+
+/* Kind Cloud live refresh */
+
+.products-flagship__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.products-flagship__live-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--me-radius-full);
+  background-color: var(--me-green);
+  flex-shrink: 0;
+}
+
+.kc-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.kc-eyebrow-row .eyebrow,
+.kc-eyebrow-row .status-pill,
+.kc-eyebrow-row .products-flagship__live-badge {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.kc-more {
+  padding-top: 0;
+  padding-bottom: var(--me-space-6);
+}
+
+.kc-more__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .kc-more__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kc-more__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.kc-more__card {
+  background-color: var(--me-white);
+}
+
+.kc-more__card:hover {
+  transform: none;
+  box-shadow: var(--me-shadow-card);
+}
+
+.product-gallery__org-tag--kindnest {
+  color: var(--me-brand-gold);
+  background-color: var(--me-brand-navy);
+}
+
+.kc-founding {
+  background-color: var(--me-gold-wash);
+  padding: var(--me-space-8) 0;
+  scroll-margin-top: 72px;
+}
+
+@media (min-width: 768px) {
+  .kc-founding {
+    padding: var(--me-space-10) 0;
+  }
+}
+
+.kc-founding__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--me-space-6);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .kc-founding__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--me-space-8);
+    align-items: center;
+  }
+}
+
+.kc-founding__card {
+  background-color: var(--me-white);
+}
+
+.kc-founding__card:hover {
+  transform: none;
+  box-shadow: var(--me-shadow-card);
+}
+
+.kc-founding__card .products-flagship__benefits {
+  margin-top: 16px;
+}
+
+.btn {
+  min-height: 44px;
+}
+
+.kind-cloud-feature__image,
+.products-flagship__screenshot,
+.kind-cloud-browser-frame__image,
+.product-gallery__image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}

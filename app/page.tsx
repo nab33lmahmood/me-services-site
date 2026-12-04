@@ -171,9 +171,10 @@ export default function HomePage() {
               <h3 className="group-card__title">ME Products</h3>
               <p className="group-card__body">
                 Operations software for charities and welfare organisations. ME
-                Kind Cloud is in pilot. ME Pulse in development.
+                Kind Cloud is live, with founding partner places open. ME Pulse
+                in development.
               </p>
-              <span className="status-pill status-pill--green">In pilot</span>
+              <span className="status-pill status-pill--green">Live</span>
             </div>
 
             <div className="group-card group-card--navy-accent">
@@ -195,41 +196,42 @@ export default function HomePage() {
         <ContentWrapper>
           <div className="two-col two-col--40-60">
             <div className="two-col__content">
-              <p className="eyebrow eyebrow--gold">Featured product</p>
+              <div className="kc-eyebrow-row">
+                <p className="eyebrow eyebrow--gold">Featured product</p>
+                <span className="status-pill status-pill--green">Live</span>
+              </div>
               <h2 className="kind-cloud-feature__heading">ME Kind Cloud</h2>
               <hr className="kind-cloud-feature__rule" />
               <p className="kind-cloud-feature__subheading">
                 Operations software for multi-chapter charities.
               </p>
               <p className="kind-cloud-feature__body">
-                Donors, pledges, multi-currency chapters, and AI-assisted
-                reporting in one platform. Built for how charities actually
-                operate.
+                Donors, pledges, regular giving, events and AI-assisted
+                reporting in one platform, in every currency your chapters work
+                in.
               </p>
               <p className="kind-cloud-feature__highlight">
-                Built alongside a UK-headquartered welfare charity running
-                chapters on three continents. Going live November 2026.
-              </p>
-              <p className="kind-cloud-feature__body">
-                Founding partner places are open for a small number of
-                multi-chapter charities, on terms agreed in writing with each
-                partner. Each charity owns its data and can export it in full at
-                any time.
+                Live since November 2026 with a UK-headquartered welfare charity
+                running chapters on three continents. Founding partner places
+                now open.
               </p>
               <div className="kind-cloud-feature__buttons">
-                <Link href="/products/kind-cloud" className="btn btn--gold-cta">
-                  See it in action
-                </Link>
-                <Link href="/contact" className="btn btn--secondary">
+                <Link
+                  href="/contact?subject=ME+Kind+Cloud+founding+partner"
+                  className="btn btn--gold-cta"
+                >
                   Become a founding partner
+                </Link>
+                <Link href="/products/kind-cloud" className="btn btn--secondary">
+                  See what it does
                 </Link>
               </div>
             </div>
 
             <div className="two-col__detail">
               <img
-                src="/screenshots/kind-cloud/dashboard-multicurrency.png"
-                alt="ME Kind Cloud dashboard showing multi-currency chapter totals"
+                src="/screenshots/kind-cloud/kc-home.jpg"
+                alt="ME Kind Cloud home workspace showing campaigns, supporters and giving, and insights"
                 className="kind-cloud-feature__image"
               />
             </div>
