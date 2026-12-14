@@ -2693,6 +2693,126 @@ img.person-card__avatar {
   }
 }
 
+.products-pulse-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 160px;
+  aspect-ratio: 2 / 3;
+  margin: 0 auto 16px;
+  padding: 16px 12px 14px;
+  border-radius: var(--me-radius-sm);
+  background: var(--me-hero-gradient);
+  box-shadow: var(--me-shadow-card);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .products-pulse-cover {
+    width: 200px;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 20px 16px 16px;
+  }
+}
+
+.products-pulse-cover__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.products-pulse-cover__name {
+  margin: 0;
+  font-family: var(--me-display-font);
+  font-size: 40px;
+  font-weight: var(--me-weight-regular);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--me-white);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .products-pulse-cover__name {
+    font-size: 52px;
+  }
+}
+
+.products-pulse-cover__rule {
+  display: block;
+  width: 64px;
+  height: 1px;
+  background-color: var(--me-brand-gold);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .products-pulse-cover__rule {
+    width: 80px;
+  }
+}
+
+.products-pulse-cover__subtitle {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--me-display-font);
+  font-size: 11px;
+  font-weight: var(--me-weight-regular);
+  line-height: 1.2;
+  color: var(--me-brand-gold);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .products-pulse-cover__subtitle {
+    font-size: 13px;
+  }
+}
+
+.products-pulse-cover__tagline {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--me-font);
+  font-size: 10px;
+  font-weight: var(--me-weight-regular);
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--me-white) 80%, transparent);
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .products-pulse-cover__tagline {
+    font-size: 11px;
+  }
+}
+
+.products-pulse-cover__author {
+  margin: 12px 0 0;
+  padding-left: 0.2em;
+  font-family: var(--me-font);
+  font-size: 8px;
+  font-weight: var(--me-weight-bold);
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--me-white);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .products-pulse-cover__author {
+    margin-top: 16px;
+    font-size: 10px;
+  }
+}
+
 .products-pulse-card__heading {
   font-family: var(--me-display-font);
   font-size: 32px;

@@ -4,8 +4,8 @@ import ContentWrapper from '@/components/ContentWrapper'
 import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 
-// Nabeel to paste the What Must Always Be True newsletter URL
-const NEWSLETTER_URL = 'https://www.linkedin.com/newsletters/REPLACE_ME'
+const NEWSLETTER_URL =
+  'https://www.linkedin.com/newsletters/what-must-always-be-true-7534619927131963393'
 
 export const metadata: Metadata = {
   title: 'Products | Mindful Engagement',
@@ -157,6 +157,19 @@ export default function ProductsPage() {
           <div className="products-pulse-card">
             <div className="products-pulse-card__grid">
               <div>
+                <div className="products-pulse-cover" aria-hidden="true">
+                  <div className="products-pulse-cover__stack">
+                    <p className="products-pulse-cover__name">PULSE</p>
+                    <span className="products-pulse-cover__rule" />
+                    <p className="products-pulse-cover__subtitle">
+                      What Must Always Be True
+                    </p>
+                    <p className="products-pulse-cover__tagline">
+                      A new philosophy of living and leading
+                    </p>
+                  </div>
+                  <p className="products-pulse-cover__author">Nabeel Mahmood</p>
+                </div>
                 <p className="eyebrow eyebrow--gold">Leadership practice</p>
                 <h2 className="products-pulse-card__heading">
                   PULSE: What Must Always Be True
