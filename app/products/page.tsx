@@ -4,6 +4,9 @@ import ContentWrapper from '@/components/ContentWrapper'
 import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 
+// Nabeel to paste the What Must Always Be True newsletter URL
+const NEWSLETTER_URL = 'https://www.linkedin.com/newsletters/REPLACE_ME'
+
 export const metadata: Metadata = {
   title: 'Products | Mindful Engagement',
   description:
@@ -149,10 +152,56 @@ export default function ProductsPage() {
         </ContentWrapper>
       </section>
 
+      <section className="section--off-white products-pulse-section">
+        <ContentWrapper>
+          <div className="products-pulse-card">
+            <div className="products-pulse-card__grid">
+              <div>
+                <p className="eyebrow eyebrow--gold">Leadership practice</p>
+                <h2 className="products-pulse-card__heading">
+                  PULSE: What Must Always Be True
+                </h2>
+                <span className="products-pulse-card__status">
+                  Coming early 2027
+                </span>
+              </div>
+
+              <div>
+                <p className="products-pulse-card__hook">
+                  A new philosophy of living and leading.
+                </p>
+                <p className="products-pulse-card__body">
+                  Leaders rarely fail because they forget a task. They fail
+                  because a standard they care about slips, a little each week,
+                  for good reasons, until the consequence arrives.
+                </p>
+                <p className="products-pulse-card__body">
+                  PULSE gives that problem a simple weekly practice: name your
+                  domains, write the standards that must always be true, check
+                  them once a week, and take one action when one turns red.
+                </p>
+                <p className="products-pulse-card__credit">
+                  A short book by Nabeel Mahmood, drawn from 20 years of
+                  technology and operations leadership.
+                </p>
+                <a
+                  href={NEWSLETTER_URL}
+                  className="btn btn--primary products-pulse-card__cta"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Hear about the launch first&nbsp;&rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </ContentWrapper>
+      </section>
+
       <section className="products-closing">
         <ContentWrapper>
           <p className="products-closing__line">
-            Two products, one belief:{' '}
+            Two products and a book, one belief:{' '}
             <span className="products-closing__tagline">
               know what is healthy, fix what is not.
             </span>

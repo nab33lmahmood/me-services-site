@@ -2751,6 +2751,15 @@ img.person-card__avatar {
   margin: 16px 0 0;
 }
 
+.products-pulse-card__credit {
+  font-family: var(--me-font);
+  font-size: var(--me-size-caption);
+  font-weight: var(--me-weight-regular);
+  color: var(--me-muted);
+  line-height: 1.5;
+  margin: 16px 0 0;
+}
+
 .products-pulse-card__cta {
   margin-top: 24px;
 }
