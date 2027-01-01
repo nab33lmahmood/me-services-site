@@ -7,22 +7,56 @@ import Nav from '@/components/Nav'
 export const metadata: Metadata = {
   title: 'Products | Mindful Engagement',
   description:
-    'ME Kind Cloud for multi-chapter charity operations, and ME Pulse for operational health. Software built with the same philosophy as our advisory work.',
+    'ME Kind Cloud for multi-chapter charities, the PULSE book, and ME Pulse for operational health. Two products and a book, one belief.',
 }
 
 const kindCloudBenefits = [
   'Donors, pledges, regular giving, events and phone donations in one platform',
   'Multi-currency chapters across countries, no fake conversions',
-  'Automatic receipts, finance coding and Xero export your finance team will trust',
+  'Automatic receipts, finance coding and Xero export',
   'AI-assisted reporting that turns data into board-ready insight',
 ]
 
-const proofChips = [
-  'Live in production',
-  'Trustees always free',
-  'No per-donor fees',
-  'Multi-currency',
-  'AI reporting',
+const pulseTiles = [
+  {
+    href: '#kind-cloud',
+    name: 'ME Kind Cloud',
+    detail: 'Software for charities',
+    badge: 'Onboarding now',
+    badgeClass: 'products-page__badge products-page__badge--green',
+  },
+  {
+    href: '#pulse-book',
+    name: 'PULSE',
+    detail: 'The book',
+    badge: 'Early 2027',
+    badgeClass: 'products-page__badge products-page__badge--gold',
+  },
+  {
+    href: '#me-pulse',
+    name: 'ME Pulse',
+    detail: 'The app',
+    badge: 'Early access soon',
+    badgeClass: 'products-page__badge products-page__badge--gold',
+  },
+]
+
+const exampleStandards = [
+  {
+    status: 'green',
+    hidden: 'Healthy',
+    text: 'The right people are in the right roles.',
+  },
+  {
+    status: 'amber',
+    hidden: 'Needs attention',
+    text: 'My energy and judgement are sufficient to lead with clarity.',
+  },
+  {
+    status: 'red',
+    hidden: 'Action needed',
+    text: 'No surprise is reaching the board without prior communication.',
+  },
 ]
 
 function BenefitCheck() {
@@ -42,34 +76,63 @@ export default function ProductsPage() {
     <>
       <Nav />
 
-      <section className="page-hero">
+      <section className="page-hero products-page__hero">
         <ContentWrapper>
           <p className="eyebrow eyebrow--light-gold">Products</p>
           <h1 className="page-hero__heading">
-            Software built on the same philosophy.
+            Two products and a book.
+            <br />
+            One belief.
           </h1>
-          <p className="page-hero__subheading page-hero__subheading--products">
-            The ME philosophy does not stop at consultancy. We build software
-            with the same intent: tools that take the load off the people who
-            run mission-driven organisations.
+          <p className="page-hero__subheading products-page__hero-line">
+            Know what is healthy, fix what is not.
           </p>
+
+          <div className="products-page__tiles">
+            {pulseTiles.map((tile) => (
+              <a key={tile.href} href={tile.href} className="products-page__tile">
+                <span className="products-page__tile-copy">
+                  <span className="products-page__tile-name">{tile.name}</span>
+                  <span className="products-page__tile-detail">{tile.detail}</span>
+                </span>
+                <span className={tile.badgeClass}>{tile.badge}</span>
+              </a>
+            ))}
+          </div>
         </ContentWrapper>
       </section>
 
-      <section className="section--off-white section-pad--about">
+      <section
+        id="kind-cloud"
+        className="section--off-white products-page__kc"
+      >
         <ContentWrapper>
-          <div className="products-flagship__grid">
-            <div>
-              <div className="products-flagship__eyebrow-row">
-                <p className="eyebrow eyebrow--gold">Charity operations</p>
-                <span className="products-flagship__live-badge">
-                  Live in production
+          <div className="products-page__kc-grid">
+            <div className="products-page__kc-intro">
+              <div className="products-page__kc-eyebrow">
+                <p className="eyebrow eyebrow--gold">For charities</p>
+                <span className="products-page__badge products-page__badge--green">
+                  Onboarding now
                 </span>
               </div>
-              <h2 className="products-flagship__heading">ME Kind Cloud</h2>
+              <h2 className="products-page__kc-heading">ME Kind Cloud</h2>
               <p className="products-flagship__value">
                 Every donor, every chapter, every currency. One calm workspace.
               </p>
+            </div>
+
+            <div className="products-page__kc-visual">
+              <img
+                src="/screenshots/kind-cloud/kc-dashboard.jpg"
+                alt="ME Kind Cloud dashboard showing raised totals by currency, regular giving, chapter totals and items needing attention"
+                className="products-page__kc-image"
+              />
+              <p className="products-page__kc-caption">
+                Founding partner onboarding now.
+              </p>
+            </div>
+
+            <div className="products-page__kc-rest">
               <ul className="products-flagship__benefits">
                 {kindCloudBenefits.map((benefit) => (
                   <li key={benefit} className="products-flagship__benefit">
@@ -78,18 +141,10 @@ export default function ProductsPage() {
                   </li>
                 ))}
               </ul>
-              <p className="kind-cloud-feature__highlight">
-                Live since November 2026 with a UK-headquartered welfare charity
-                running chapters on three continents.
+              <p className="products-page__kc-trust">
+                Trustees always free. No per-donor fees.
               </p>
-              <div className="products-flagship__chips">
-                {proofChips.map((chip) => (
-                  <span key={chip} className="products-proof-chip">
-                    {chip}
-                  </span>
-                ))}
-              </div>
-              <div className="products-flagship__buttons">
+              <div className="products-page__kc-buttons">
                 <Link
                   href="/contact?subject=ME+Kind+Cloud+founding+partner"
                   className="btn btn--gold-cta"
@@ -101,119 +156,99 @@ export default function ProductsPage() {
                 </Link>
               </div>
             </div>
+          </div>
+        </ContentWrapper>
+      </section>
 
-            <div>
+      <section className="section--white products-page__idea">
+        <ContentWrapper>
+          <p className="eyebrow eyebrow--navy products-page__idea-eyebrow">
+            One idea, two ways to use it
+          </p>
+          <h2 className="products-page__idea-heading">
+            Most tools ask what you need to do.
+            <br />
+            <span className="products-page__idea-heading-accent">
+              We ask what must always be true.
+            </span>
+          </h2>
+
+          <div className="products-page__cards">
+            <article
+              id="pulse-book"
+              className="products-page__card products-page__card--book"
+            >
               <img
-                src="/screenshots/kind-cloud/kc-dashboard.jpg"
-                alt="ME Kind Cloud dashboard showing raised totals by currency, regular giving, chapter totals and items needing attention"
-                className="products-flagship__screenshot"
+                src="/images/pulse-cover.jpg"
+                alt="Cover of PULSE: What Must Always Be True, by Nabeel Mahmood"
+                className="products-page__cover"
+                width={800}
+                height={1200}
               />
-            </div>
-          </div>
-        </ContentWrapper>
-      </section>
-
-      <section className="section--off-white products-pulse-section">
-        <ContentWrapper>
-          <div className="products-pulse-card">
-            <div className="products-pulse-card__grid">
-              <div>
-                <p className="eyebrow eyebrow--gold">Operational health</p>
-                <h2 className="products-pulse-card__heading">ME Pulse</h2>
-                <span className="products-pulse-card__status">
-                  Early access soon
-                </span>
-              </div>
-
-              <div>
-                <p className="products-pulse-card__hook">
-                  Most tools ask what you need to do.{' '}
-                  <span className="products-pulse-card__hook-accent">
-                    ME Pulse asks what must always be true.
-                  </span>
+              <div className="products-page__card-copy">
+                <p className="eyebrow eyebrow--light-gold">The book</p>
+                <h3 className="products-page__card-heading">PULSE</h3>
+                <p className="products-page__card-lead">
+                  Read it in an evening. Use it on Monday.
                 </p>
-                <p className="products-pulse-card__body">
-                  A weekly fifteen-minute check across the domains that matter,
-                  so the things that quietly degrade get caught while they are
-                  still small.
+                <p className="products-page__card-body">
+                  Name your domains, write the standards that must always be
+                  true, check them once a week, and take one action when one
+                  turns red.
                 </p>
-                <Link
-                  href="/contact"
-                  className="btn btn--primary products-pulse-card__cta"
-                >
-                  Join the early access list &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
-        </ContentWrapper>
-      </section>
-
-      <section className="section--off-white products-pulse-section">
-        <ContentWrapper>
-          <div className="products-pulse-card">
-            <div className="products-pulse-card__grid">
-              <div>
-                <div className="products-pulse-cover" aria-hidden="true">
-                  <div className="products-pulse-cover__stack">
-                    <p className="products-pulse-cover__name">PULSE</p>
-                    <span className="products-pulse-cover__rule" />
-                    <p className="products-pulse-cover__subtitle">
-                      What Must Always Be True
-                    </p>
-                    <p className="products-pulse-cover__tagline">
-                      A new philosophy of living and leading
-                    </p>
-                  </div>
-                  <p className="products-pulse-cover__author">Nabeel Mahmood</p>
-                </div>
-                <p className="eyebrow eyebrow--gold">Leadership practice</p>
-                <h2 className="products-pulse-card__heading">
-                  PULSE: What Must Always Be True
-                </h2>
-                <span className="products-pulse-card__status">
+                <span className="products-page__badge products-page__badge--gold">
                   Coming early 2027
                 </span>
               </div>
+              <Link
+                href="/pulse"
+                className="btn btn--secondary products-page__card-cta"
+              >
+                Hear about the launch first &rarr;
+              </Link>
+            </article>
 
-              <div>
-                <p className="products-pulse-card__hook">
-                  A new philosophy of living and leading.
-                </p>
-                <p className="products-pulse-card__body">
-                  Leaders rarely fail because they forget a task. They fail
-                  because a standard they care about slips, a little each week,
-                  for good reasons, until the consequence arrives.
-                </p>
-                <p className="products-pulse-card__body">
-                  PULSE gives that problem a simple weekly practice: name your
-                  domains, write the standards that must always be true, check
-                  them once a week, and take one action when one turns red.
-                </p>
-                <p className="products-pulse-card__credit">
-                  A short book by Nabeel Mahmood, drawn from 20 years of
-                  technology and operations leadership.
-                </p>
-                <Link
-                  href="/pulse"
-                  className="btn btn--primary products-pulse-card__cta"
-                >
-                  Hear about the launch first&nbsp;&rarr;
-                </Link>
+            <article
+              id="me-pulse"
+              className="products-page__card products-page__card--app"
+            >
+              <p className="eyebrow eyebrow--navy">The app</p>
+              <div className="products-page__app-title">
+                <h3 className="products-page__card-heading products-page__card-heading--navy">
+                  ME Pulse
+                </h3>
+                <span className="products-page__badge products-page__badge--gold">
+                  Early access soon
+                </span>
               </div>
-            </div>
+              <p className="products-page__card-body products-page__card-body--app">
+                A weekly fifteen-minute check across the domains that matter, so
+                the things that quietly degrade get caught while they are still
+                small.
+              </p>
+              <ul className="products-page__standards">
+                {exampleStandards.map((item) => (
+                  <li key={item.text} className="products-page__standard">
+                    <span
+                      className={`products-page__dot products-page__dot--${item.status}`}
+                      aria-hidden="true"
+                    />
+                    <span className="visually-hidden">{item.hidden}</span>
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+              <p className="products-page__standards-note">
+                Example standards from the book
+              </p>
+              <Link
+                href="/contact"
+                className="btn btn--primary products-page__card-cta"
+              >
+                Join the early access list &rarr;
+              </Link>
+            </article>
           </div>
-        </ContentWrapper>
-      </section>
-
-      <section className="products-closing">
-        <ContentWrapper>
-          <p className="products-closing__line">
-            Two products and a book, one belief:{' '}
-            <span className="products-closing__tagline">
-              know what is healthy, fix what is not.
-            </span>
-          </p>
         </ContentWrapper>
       </section>
 

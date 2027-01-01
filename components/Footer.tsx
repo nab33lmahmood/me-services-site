@@ -91,7 +91,7 @@ export default function Footer() {
         <hr className="footer__divider" />
 
         <p className="footer__bottom">
-          2026 Mindful Engagement Pty Ltd. All rights reserved.
+          2027 Mindful Engagement Pty Ltd. All rights reserved.
         </p>
       </ContentWrapper>
     </footer>

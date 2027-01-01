@@ -171,10 +171,10 @@ export default function HomePage() {
               <h3 className="group-card__title">ME Products</h3>
               <p className="group-card__body">
                 Operations software for charities and welfare organisations. ME
-                Kind Cloud is live, with founding partner places open. ME Pulse
-                in development.
+                Kind Cloud is onboarding now, with founding partner places open.
+                ME Pulse in development.
               </p>
-              <span className="status-pill status-pill--green">Live</span>
+              <span className="status-pill status-pill--green">Onboarding now</span>
             </div>
 
             <div className="group-card group-card--navy-accent">
@@ -201,7 +201,7 @@ export default function HomePage() {
             <div className="two-col__content">
               <div className="kc-eyebrow-row">
                 <p className="eyebrow eyebrow--gold">Featured product</p>
-                <span className="status-pill status-pill--green">Live</span>
+                <span className="status-pill status-pill--green">Onboarding now</span>
               </div>
               <h2 className="kind-cloud-feature__heading">ME Kind Cloud</h2>
               <hr className="kind-cloud-feature__rule" />
@@ -214,9 +214,7 @@ export default function HomePage() {
                 in.
               </p>
               <p className="kind-cloud-feature__highlight">
-                Live since November 2026 with a UK-headquartered welfare charity
-                running chapters on three continents. Founding partner places
-                now open.
+                Founding partner onboarding now, with places still open.
               </p>
               <div className="kind-cloud-feature__buttons">
                 <Link

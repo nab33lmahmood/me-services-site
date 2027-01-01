@@ -8,7 +8,7 @@ import ProductGalleryCarousel from './ProductGalleryCarousel'
 export const metadata: Metadata = {
   title: 'ME Kind Cloud | Mindful Engagement',
   description:
-    'ME Kind Cloud is live: donor, pledge, regular giving, events and reporting software for multi-chapter charities. Founding partner places open.',
+    'ME Kind Cloud: donor, pledge, regular giving, events and reporting software for multi-chapter charities. Founding partner places open.',
 }
 
 const features = [
@@ -60,7 +60,7 @@ const moreCapabilities = [
 const valueItems = [
   { label: 'Governance', title: 'Trustees always free' },
   { label: 'Transparency', title: 'No per-donor fees' },
-  { label: 'Status', title: 'Live in production' },
+  { label: 'Status', title: 'Onboarding now' },
   { label: 'Efficiency', title: 'Time saved every month' },
 ]
 
@@ -156,7 +156,7 @@ export default function KindCloudPage() {
               <div className="kc-eyebrow-row">
                 <p className="eyebrow eyebrow--gold">ME Kind Cloud</p>
                 <span className="products-flagship__live-badge">
-                  Live in production
+                  Onboarding now
                 </span>
               </div>
               <h1 className="page-hero__heading">
@@ -164,9 +164,8 @@ export default function KindCloudPage() {
               </h1>
               <p className="page-hero__subheading">
                 ME Kind Cloud runs fundraising, donors, pledges, regular giving,
-                events and reporting for multi-chapter charities. Now live with
-                a UK-headquartered welfare charity running chapters on three
-                continents.
+                events and reporting for multi-chapter charities. Founding
+                partner onboarding now.
               </p>
               <div className="hero__buttons">
                 <a href="#founding-partners" className="btn btn--gold-cta">
@@ -294,7 +293,7 @@ export default function KindCloudPage() {
           <p className="eyebrow eyebrow--gold">Product in action</p>
           <h2 className="product-gallery__heading">See it working</h2>
           <p className="product-gallery__subtitle">
-            Real screens from the live platform, shown with demo data.
+            Real screens from the platform, shown with demo data.
           </p>
 
           <ProductGalleryCarousel items={galleryItems} />
