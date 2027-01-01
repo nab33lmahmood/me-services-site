@@ -5772,8 +5772,7 @@ img.principal-tier-card__avatar {
 }
 
 .products-page__card--app .products-page__card-cta {
-  margin-top: auto;
-  padding-top: 20px;
+  margin-top: 20px;
 }
 
 @media (min-width: 768px) {
@@ -5872,9 +5871,27 @@ img.principal-tier-card__avatar {
 
   .products-page__card--book {
     grid-template-columns: 212px minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
     grid-template-areas:
+      "cover ."
       "cover copy"
-      "cover cta";
+      "cover cta"
+      "cover .";
+    row-gap: 0;
+    align-content: stretch;
+  }
+
+  .products-page__card--book .products-page__cover {
+    align-self: center;
+  }
+
+  .products-page__card--book .products-page__card-copy {
+    align-self: end;
+  }
+
+  .products-page__card--book .products-page__card-cta {
+    margin-top: 20px;
+    align-self: start;
   }
 
   .products-page__cover {
