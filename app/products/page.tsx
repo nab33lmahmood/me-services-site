@@ -4,9 +4,6 @@ import ContentWrapper from '@/components/ContentWrapper'
 import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 
-const NEWSLETTER_URL =
-  'https://www.linkedin.com/newsletters/what-must-always-be-true-7534619927131963393'
-
 export const metadata: Metadata = {
   title: 'Products | Mindful Engagement',
   description:
@@ -197,14 +194,12 @@ export default function ProductsPage() {
                   A short book by Nabeel Mahmood, drawn from 20 years of
                   technology and operations leadership.
                 </p>
-                <a
-                  href={NEWSLETTER_URL}
+                <Link
+                  href="/pulse"
                   className="btn btn--primary products-pulse-card__cta"
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   Hear about the launch first&nbsp;&rarr;
-                </a>
+                </Link>
               </div>
             </div>
           </div>

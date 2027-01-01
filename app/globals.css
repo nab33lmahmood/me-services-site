@@ -5440,3 +5440,332 @@ img.principal-tier-card__avatar {
   background-color: var(--me-brand-gold);
   transform: scale(1.15);
 }
+
+/* PULSE sign-up page */
+
+.pulse-page {
+  width: 100%;
+  background: var(--me-hero-gradient);
+  padding: 40px 0 48px;
+}
+
+.pulse-page__grid {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "heading heading"
+    "cover text"
+    "form form";
+  column-gap: 16px;
+  row-gap: 16px;
+  align-items: start;
+}
+
+.pulse-page__intro {
+  display: contents;
+}
+
+.pulse-page__eyebrow {
+  grid-area: eyebrow;
+  margin-bottom: 0;
+}
+
+.pulse-page__heading {
+  grid-area: heading;
+  margin: 0;
+  font-family: var(--me-display-font);
+  font-size: 29px;
+  font-weight: var(--me-weight-regular);
+  line-height: 1.2;
+  color: var(--me-white);
+}
+
+.pulse-page__cover {
+  grid-area: cover;
+}
+
+.pulse-page__cover-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--me-brand-gold);
+  border-radius: 4px;
+}
+
+.pulse-page__text {
+  grid-area: text;
+}
+
+.pulse-page__lede {
+  margin: 0;
+  font-family: var(--me-font);
+  font-size: 15px;
+  font-weight: var(--me-weight-regular);
+  line-height: 1.6;
+  color: var(--me-white-75);
+}
+
+.pulse-page__lede--wide {
+  display: none;
+}
+
+.pulse-page__lede--phone {
+  display: block;
+}
+
+.pulse-page__promise {
+  margin: 12px 0 0;
+  font-family: var(--me-font);
+  font-size: 15px;
+  font-weight: var(--me-weight-bold);
+  line-height: 1.5;
+  color: var(--me-white);
+}
+
+.pulse-page__form {
+  grid-area: form;
+}
+
+.pulse-page__form-card {
+  background-color: var(--me-white);
+  border-radius: var(--me-radius-lg);
+  border-top: 4px solid var(--me-brand-gold);
+  box-shadow: var(--me-shadow-card);
+  padding: 24px;
+}
+
+.pulse-page__form-heading {
+  margin: 0;
+  font-family: var(--me-font);
+  font-size: 1.375rem;
+  font-weight: var(--me-weight-bold);
+  line-height: 1.3;
+  color: var(--me-brand-navy);
+}
+
+.pulse-page__form-heading:focus {
+  outline: none;
+}
+
+.pulse-page__form-lead {
+  margin: 8px 0 20px;
+  font-family: var(--me-font);
+  font-size: 0.875rem;
+  font-weight: var(--me-weight-regular);
+  line-height: 1.5;
+  color: var(--me-mid-grey);
+}
+
+.pulse-page .contact-form__input {
+  min-height: 44px;
+}
+
+.pulse-page__choices {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pulse-page__choices .contact-form__label {
+  margin-bottom: 8px;
+}
+
+.pulse-page__choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--me-border);
+  border-radius: var(--me-radius-md);
+  background-color: var(--me-white);
+  cursor: pointer;
+  font-family: var(--me-font);
+  font-size: 0.875rem;
+  font-weight: var(--me-weight-bold);
+  color: var(--me-charcoal);
+}
+
+.pulse-page__choice:has(input:checked) {
+  border-color: var(--me-brand-navy);
+  background-color: var(--me-gold-wash);
+}
+
+.pulse-page__choice input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--me-brand-navy);
+  flex-shrink: 0;
+}
+
+.pulse-page__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0 0 16px;
+  cursor: pointer;
+  font-family: var(--me-font);
+  font-size: 0.8125rem;
+  font-weight: var(--me-weight-regular);
+  line-height: 1.5;
+  color: var(--me-mid-grey);
+}
+
+.pulse-page__consent input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--me-brand-navy);
+}
+
+.pulse-page__consent a {
+  color: var(--me-brand-navy);
+  font-weight: var(--me-weight-bold);
+  text-decoration: underline;
+}
+
+.pulse-page__consent a:hover {
+  color: var(--me-active-navy);
+}
+
+.pulse-page__error {
+  margin: 0 0 12px;
+  font-family: var(--me-font);
+  font-size: 0.875rem;
+  font-weight: var(--me-weight-regular);
+  line-height: 1.5;
+  color: var(--me-red);
+}
+
+.pulse-page__submit {
+  display: block;
+  width: 100%;
+}
+
+.pulse-page__submit:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.pulse-page__check {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 12px;
+  stroke: var(--me-green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.pulse-page__success-body,
+.pulse-page__success-wait {
+  margin: 12px 0 0;
+  font-family: var(--me-font);
+  font-size: 1rem;
+  font-weight: var(--me-weight-regular);
+  line-height: 1.6;
+  color: var(--me-charcoal);
+}
+
+.pulse-page__success-wait a {
+  color: var(--me-brand-navy);
+  font-weight: var(--me-weight-bold);
+  text-decoration: underline;
+}
+
+.pulse-page__success-wait a:hover {
+  color: var(--me-active-navy);
+}
+
+.pulse-page__home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  font-family: var(--me-font);
+  font-size: 14px;
+  font-weight: var(--me-weight-bold);
+  color: var(--me-brand-navy);
+  text-decoration: none;
+}
+
+.pulse-page__home-link:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .pulse-page {
+    padding: 56px 0 64px;
+  }
+
+  .pulse-page__grid {
+    grid-template-columns: 180px minmax(0, 1fr);
+    grid-template-areas:
+      "cover intro"
+      "form form";
+    column-gap: 32px;
+    row-gap: 32px;
+    align-items: center;
+  }
+
+  .pulse-page__intro {
+    display: block;
+    grid-area: intro;
+  }
+
+  .pulse-page__heading {
+    font-size: 32px;
+    margin-top: 12px;
+  }
+
+  .pulse-page__text {
+    margin-top: 16px;
+  }
+
+  .pulse-page__lede {
+    font-size: 1rem;
+  }
+
+  .pulse-page__lede--wide {
+    display: block;
+  }
+
+  .pulse-page__lede--phone {
+    display: none;
+  }
+
+  .pulse-page__promise {
+    font-size: 1rem;
+  }
+
+  .pulse-page__form-card {
+    padding: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pulse-page {
+    padding: 72px 0 80px;
+  }
+
+  .pulse-page__grid {
+    grid-template-columns: 236px minmax(0, 1fr) 384px;
+    grid-template-areas: "cover intro form";
+    column-gap: 32px;
+    align-items: center;
+  }
+
+  .pulse-page__heading {
+    font-size: 36px;
+  }
+}

@@ -9,7 +9,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy">
+    <LegalPage
+      title="Privacy Policy"
+      lastUpdated="Last updated: 1 January 2027"
+    >
       <p>
         Mindful Engagement Pty Ltd (ACN 700 286 460, ABN 88 700 286 460)
         (&quot;Mindful Engagement&quot;, &quot;we&quot;, &quot;us&quot;) respects
@@ -39,9 +42,10 @@ export default function PrivacyPage() {
       <p>
         We use personal information to respond to enquiries, schedule and
         deliver services, send invoices, keep business records, and meet our
-        legal obligations. We do not sell personal information, and we do not
-        send marketing without your consent. You can opt out of any marketing
-        at any time.
+        legal obligations. If you ask to hear about our books, we use your name
+        and email address to send you that news. We do not sell personal
+        information, and we do not send marketing without your consent. You can
+        opt out of any marketing at any time.
       </p>
 
       <h2>4. How we assess enquiries</h2>

@@ -6,7 +6,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob:",
-  "connect-src 'self' https://vitals.vercel-insights.com https://leads.mindful-engagement.com",
+  "connect-src 'self' https://vitals.vercel-insights.com https://leads.mindful-engagement.com https://formspree.io",
   "form-action 'self' https://formspree.io",
   "frame-ancestors 'none'",
   "base-uri 'self'",

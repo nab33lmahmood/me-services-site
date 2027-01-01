@@ -185,8 +185,11 @@ export default function HomePage() {
                 everything we build.
               </p>
               <span className="status-pill status-pill--neutral">
-                In progress
+                Book out early 2027
               </span>
+              <Link href="/pulse" className="pulse-page__home-link">
+                Hear when PULSE is out &rarr;
+              </Link>
             </div>
           </div>
         </ContentWrapper>
